@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. Mason's Laboratory</title>
+    <style>
+        /* --- General Reset & Layout --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #1a1a2e; /* Dark Lab Blue */
+            color: #e0e0e0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* --- Header Styling --- */
+        header {
+            background: linear-gradient(90deg, #16213e 0%, #0f3460 100%);
+            width: 100%;
+            padding: 3rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            border-bottom: 4px solid #4ecca3; /* Neon Green Accent */
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decorative header element */
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(78, 204, 163, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            letter-spacing: 2px;
+            color: #4ecca3;
+            text-transform: uppercase;
+            text-shadow: 0 0 15px rgba(78, 204, 163, 0.4);
+            margin-bottom: 0.5rem;
+        }
+
+        p.subtitle {
+            font-size: 1.3rem;
+            color: #a0a0a0;
+            font-weight: 300;
+        }
+
+        /* --- Main Container --- */
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            padding: 20px;
+            flex-grow: 1;
+        }
+
+        /* --- Section Styling --- */
+        section {
+            background-color: #16213e;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            border: 1px solid #2a2a40;
+            position: relative;
+        }
+
+        h2 {
+            border-left: 6px solid #4ecca3;
+            padding-left: 20px;
+            margin-bottom: 25px;
+            font-size: 2rem;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* --- Category Tags (S1, S2) --- */
+        .sub-category-badge {
+            display: inline-block;
+            background-color: #1f4068;
+            color: #4ecca3;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-top: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #4ecca3;
+            box-shadow: 0 0 10px rgba(78, 204, 163, 0.2);
+        }
+
+        .category-group {
+            margin-bottom: 30px;
+            padding-left: 10px;
+            border-left: 2px solid rgba(255,255,255,0.05);
+        }
+
+        /* --- Grid Layout for Links --- */
+        .link-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        /* --- Card Buttons --- */
+        .card {
+            background-color: #0f3460;
+            padding: 25px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background-color: #4ecca3;
+            opacity: 0.5;
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px) scale(1.01);
+            background-color: #1b263b;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+            border-color: #4ecca3;
+        }
+
+        .card:hover::before {
+            opacity: 1;
+            box-shadow: 0 0 10px #4ecca3;
+        }
+
+        .card-content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        
+        .card-url {
+            font-size: 1.15rem;
+            color: #8892b0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 260px;
+        }
+
+        .card-icon {
+            font-size: 2.2rem;
+            opacity: 0.8;
+            transition: transform 0.3s;
+        }
+
+        .card:hover .card-icon {
+            transform: rotate(10deg) scale(1.1);
+            opacity: 1;
+        }
+
+        /* --- Mathematics Specific Styles --- */
+        .math-section h2 {
+            border-left-color: #e94560; /* Red/Pink Accent */
+        }
+        
+        .math-section .card::before {
+            background-color: #e94560;
+        }
+        
+        .math-section .card:hover {
+            border-color: #e94560;
+        }
+        
+        .math-section .card:hover::before {
+            box-shadow: 0 0 10px #e94560;
+        }
+        
+        .math-section .sub-category-badge {
+            color: #e94560;
+            border-color: #e94560;
+            box-shadow: 0 0 10px rgba(233, 69, 96, 0.2);
+        }
+
+        /* --- Popup/Modal Styles --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: none; /* Hidden by default */
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s;
+        }
+
+        .modal-content {
+            background: #16213e;
+            padding: 40px;
+            border-radius: 15px;
+            border: 2px solid #e94560; /* Using Math Red for attention */
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 0 30px rgba(233, 69, 96, 0.4);
+            position: relative;
+            transform: scale(0.9);
+            animation: scaleUp 0.3s forwards;
+        }
+
+        .modal-title {
+            color: #e94560;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .modal-text {
+            font-size: 1.6rem;
+            margin-bottom: 35px;
+            color: #fff;
+            line-height: 1.4;
+        }
+
+        .modal-btn {
+            background: #e94560;
+            color: #fff;
+            padding: 15px 35px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.2s;
+        }
+
+        .modal-btn:hover {
+            transform: scale(1.05);
+            background: #ff5f7e;
+            box-shadow: 0 0 15px #e94560;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            color: #a0a0a0;
+            font-size: 2rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            line-height: 1;
+        }
+        
+        .close-modal:hover {
+            color: white;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes scaleUp {
+            to { transform: scale(1); }
+        }
+
+        /* --- Footer --- */
+        footer {
+            margin-top: auto;
+            padding: 30px;
+            color: #666;
+            font-size: 1.1rem;
+            width: 100%;
+            text-align: center;
+            border-top: 1px solid #2a2a40;
+            background-color: #121221;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            .container { width: 95%; padding: 10px; }
+            section { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Mr. Mason's Laboratory</h1>
+        <p class="subtitle">Interactive Learning Hub</p>
+    </header>
+
+    <div class="container">
+
+        <!-- SCIENCE SECTION -->
+        <section>
+            <h2>🧬 Science Department</h2>
+
+            <!-- S1 Group -->
+            <div class="category-group">
+                <div class="sub-category-badge">Secondary 1 (S1)</div>
+                <div class="link-grid">
+                    <a href="https://masoncheng1120.github.io/evolution2/" target="_blank" class="card">
+                        <div class="card-content">
+                            <span class="card-title">Evolution Game (Hard)</span>
+                            <span class="card-url">Advanced Simulation</span>
+                        </div>
+                        <span class="card-icon">🦖</span>
+                    </a>
+                    <a href="https://masoncheng1120.github.io/evolution/" target="_blank" class="card">
+                        <div class="card-content">
+                            <span class="card-title">Evolution Game (Easy)</span>
+                            <span class="card-url">Introductory Level</span>
+                        </div>
+                        <span class="card-icon">🦎</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- S2 Group -->
+            <div class="category-group">
+                <div class="sub-category-badge">Secondary 2 (S2)</div>
+                <div class="link-grid">
+                    <a href="https://masoncheng1120.github.io/acid/" target="_blank" class="card">
+                        <div class="card-content">
+                            <span class="card-title">Acid and Base Sim</span>
+                            <span class="card-url">Chemical Reactions</span>
+                        </div>
+                        <span class="card-icon">🧪</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- MATHEMATICS SECTION -->
+        <section class="math-section">
+            <h2>📐 Mathematics Department</h2>
+            
+            <!-- S1 Group -->
+            <div class="category-group">
+                <div class="sub-category-badge">Secondary 1 (S1)</div>
+                <div class="link-grid">
+                    <!-- Modified Link: Triggers Modal -->
+                    <a href="#" onclick="showGuidance(event, 'https://masoncheng1120.github.io/Algebra/', 'If you are S1, choose Basic Algebra.')" class="card">
+                        <div class="card-content">
+                            <span class="card-title">Basic Algebra</span>
+                            <span class="card-url">Fundamentals & Concepts</span>
+                        </div>
+                        <span class="card-icon">✖️</span>
+                    </a>
+                    
+                    <!-- Modified Link: Triggers Modal -->
+                    <a href="#" onclick="showGuidance(event, 'https://masoncheng1120.github.io/geometry/', 'If you are S1, Choose lines or parallel.')" class="card">
+                        <div class="card-content">
+                            <span class="card-title">Geometry</span>
+                            <span class="card-url">Focus: Lines & Parallel</span>
+                        </div>
+                        <span class="card-icon">📏</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- S2 Group -->
+            <div class="category-group">
+                <div class="sub-category-badge">Secondary 2 (S2)</div>
+                <div class="link-grid">
+                    <a href="https://masoncheng1120.github.io/Algebra/" target="_blank" class="card">
+                        <div class="card-content">
+                            <span class="card-title">Simultaneous Equations</span>
+                            <span class="card-url">Advanced Algebra</span>
+                        </div>
+                        <span class="card-icon">➗</span>
+                    </a>
+                    <a href="https://masoncheng1120.github.io/geometry/" target="_blank" class="card">
+                        <div class="card-content">
+                            <span class="card-title">Geometry</span>
+                            <span class="card-url">General Properties</span>
+                        </div>
+                        <span class="card-icon">🔺</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        &copy; 2024 Mr. Mason's Laboratory. All rights reserved.<br>
+        <span style="font-size: 0.8em; opacity: 0.7;">Designed for student success</span>
+    </footer>
+
+    <!-- INSTRUCTION MODAL -->
+    <div id="instructionModal" class="modal-overlay" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="close-modal" onclick="closeModal(event)">×</button>
+            <h3 class="modal-title">Teacher's Note:</h3>
+            <p id="modalMessage" class="modal-text">Loading...</p>
+            <a id="modalLink" href="#" target="_blank" class="modal-btn" onclick="closeModal(event)">Go to Activity</a>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT FOR MODAL -->
+    <script>
+        function showGuidance(event, url, message) {
+            event.preventDefault(); // Stop the immediate link navigation
+            
+            const modal = document.getElementById('instructionModal');
+            const msgElement = document.getElementById('modalMessage');
+            const linkElement = document.getElementById('modalLink');
+
+            // Set the content
+            msgElement.textContent = message;
+            linkElement.href = url;
+            
+            // Show the modal
+            modal.style.display = 'flex';
+        }
+
+        function closeModal(event) {
+            // Close the modal
+            const modal = document.getElementById('instructionModal');
+            modal.style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>
